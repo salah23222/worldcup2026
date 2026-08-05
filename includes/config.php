@@ -202,6 +202,9 @@ define('X_MIN_SPACING', (int)cfg_secret('X_MIN_SPACING', 15, $__local));
 $__xLangs = cfg_secret('X_LANGS', ['ar', 'en'], $__local);
 if (!is_array($__xLangs)) $__xLangs = ['ar', 'en'];
 define('X_LANGS', $__xLangs);
+// X_PUBLISHING — مفتاح النشر التلقائي على X. أُوقِف (false) بعد نهاية كأس العالم 2026.
+// لإعادة تفعيله لأي حدث قادم: أضِف في config.local.php →  'X_PUBLISHING' => true
+define('X_PUBLISHING', (bool)cfg_secret('X_PUBLISHING', false, $__local));
 
 // ---------- (اختياري) بوت تيليجرام ----------
 // فارغ = البوت معطّل تماماً (نقطة الويبهوك ترد 503 ولا تتصل بأي شيء).

@@ -33,6 +33,14 @@ if ($cli) {
     $args = $_GET;
 }
 
+// ⛔ كأس العالم 2026 انتهى — النشر التلقائي على X موقوف نهائياً.
+// يعمل حتى لو استمرّ cron-job.org بالاستدعاء. لإعادة التفعيل لأي حدث قادم:
+// أضِف في includes/config.local.php →  'X_PUBLISHING' => true
+if (!(defined('X_PUBLISHING') && X_PUBLISHING)) {
+    echo "X publishing is OFF (World Cup 2026 ended). Set X_PUBLISHING=true in config.local.php to resume.\n";
+    exit;
+}
+
 $dry         = isset($args['dry-run']) || isset($args['dry']);
 $force       = isset($args['force']);
 $slot        = (string)($args['slot'] ?? '');
